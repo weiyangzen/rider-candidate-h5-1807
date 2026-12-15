@@ -1,0 +1,71 @@
+{
+  "order_id": 1807,
+  "service": "rider-candidate-h5",
+  "contract_version": "SIC-v1",
+  "criteria": [
+    {
+      "ac_id": "AC-0",
+      "title": "1 命令启动 H5 + SIC-v1 Mock 后端",
+      "status": "PASS",
+      "symbol": "deploy/docker-compose.yml + deploy/Dockerfile + deploy/nginx.conf",
+      "command": "docker compose up --build -d && curl -fsS http://127.0.0.1:28070/healthz",
+      "evidence": "VERIFICATION_RECORD.json live Docker Compose + Nginx + FastAPI verified"
+    },
+    {
+      "ac_id": "AC-1",
+      "title": "渠道参数入口、强制勾选告知同意、拒绝电话出口、版本时间回传",
+      "status": "PASS",
+      "symbol": "frontend_react/src/App.tsx::handleStartConsent",
+      "command": "node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "ac1_blocked_without_consent & ac1_refusal_phone_exit passed in headless Chrome"
+    },
+    {
+      "ac_id": "AC-2",
+      "title": "每屏常驻可见 AI 标识：本服务由 AI 提供 · 可随时转人工",
+      "status": "PASS",
+      "symbol": "frontend_react/src/App.tsx::ai-disclosure-banner",
+      "command": "node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "assertAiBannerVisible verified on consent, refusal, chat, stations, result, privacy screens"
+    },
+    {
+      "ac_id": "AC-3",
+      "title": "7 项对话报名、快捷选项、语音降级、进度条与政策出处卡",
+      "status": "PASS",
+      "symbol": "frontend_react/src/App.tsx + mock_api/app.py::post_message",
+      "command": "node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "ac3_policy_citation_card & 7/7 progress verified in live browser E2E"
+    },
+    {
+      "ac_id": "AC-4",
+      "title": "选站预约 -> 结果页 + 个人信息自助四项（撤回清缓存与会话）",
+      "status": "PASS",
+      "symbol": "frontend_react/src/App.tsx::handleDsrAction",
+      "command": "node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "ac4_station_booking_and_result & ac4_privacy_withdraw_clears_localstorage verified"
+    },
+    {
+      "ac_id": "AC-5",
+      "title": "375/390/414px 无错位 + 150% 字体不溢出截图",
+      "status": "PASS",
+      "symbol": "e2e_playwright/run_e2e_1807.mjs",
+      "command": "node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "scrollWidth <= clientWidth proved across 375/390/414px + 150% zoom with full-page PNGs"
+    },
+    {
+      "ac_id": "AC-6",
+      "title": "断网 10 秒恢复进度不丢",
+      "status": "PASS",
+      "symbol": "frontend_react/src/store/offlineQueue.ts + App.tsx::handleOnline",
+      "command": "node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "ac6_10s_offline_drop_and_reconnect_replay waited 10.1s offline and replayed cleanly to 7/7"
+    },
+    {
+      "ac_id": "AC-7",
+      "title": "Playwright E2E 全绿、TypeScript 严格校验与 VERIFICATION_RECORD",
+      "status": "PASS",
+      "symbol": "e2e_playwright/artifacts/e2e_1807_report.json",
+      "command": "npm run build && node e2e_playwright/run_e2e_1807.mjs",
+      "evidence": "tsc --noEmit 0 errors, all Playwright assertions passed, zero horizontal overflow"
+    }
+  ]
+}

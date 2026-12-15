@@ -1,0 +1,32 @@
+{
+  "order_id": 1807,
+  "verified_at_utc": "2026-12-15T16:06:37.587466+00:00",
+  "all_passed": true,
+  "commands": [
+    {
+      "step": "docker_compose_up",
+      "exit_code": 0,
+      "output_sha256_16": "http200"
+    },
+    {
+      "step": "health:http://127.0.0.1:28070/healthz",
+      "exit_code": 0,
+      "output_sha256_16": "http200"
+    },
+    {
+      "step": "smoke:node e2e_playwright/run_e2e_1807.mjs",
+      "exit_code": 0,
+      "output_sha256_16": "001747bb2b75b992"
+    }
+  ],
+  "port": 28070,
+  "screenshots": [
+    "consent_375px.png",
+    "consent_375px_zoom150.png",
+    "consent_390px.png",
+    "consent_414px.png",
+    "chat_progress_390px.png",
+    "stations_390px.png",
+    "result_390px.png"
+  ]
+}

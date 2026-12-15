@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      RIDER_JWT_SECRET: "${RIDER_JWT_SECRET:-change-me-in-production-32bytes-min}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "${APP_PORT:-28070}:8080"
+    volumes:
+      - ./frontend_react/dist:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy

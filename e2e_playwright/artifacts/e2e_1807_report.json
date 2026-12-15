@@ -1,0 +1,75 @@
+{
+  "base_url": "http://127.0.0.1:28070",
+  "checks": [
+    {
+      "name": "viewport_375px_zero_overflow",
+      "passed": true,
+      "metrics": {
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "font_zoom_150pct_zero_overflow",
+      "passed": true,
+      "metrics": {
+        "scrollWidth": 375,
+        "clientWidth": 375,
+        "innerWidth": 375
+      }
+    },
+    {
+      "name": "viewport_390px_zero_overflow",
+      "passed": true,
+      "metrics": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "innerWidth": 390
+      }
+    },
+    {
+      "name": "viewport_414px_zero_overflow",
+      "passed": true,
+      "metrics": {
+        "scrollWidth": 414,
+        "clientWidth": 414,
+        "innerWidth": 414
+      }
+    },
+    {
+      "name": "ac1_blocked_without_consent",
+      "passed": true
+    },
+    {
+      "name": "ac1_refusal_phone_exit",
+      "passed": true
+    },
+    {
+      "name": "ac3_policy_citation_card",
+      "passed": true
+    },
+    {
+      "name": "ac6_10s_offline_drop_and_reconnect_replay",
+      "passed": true
+    },
+    {
+      "name": "ac4_station_booking_and_result",
+      "passed": true
+    },
+    {
+      "name": "ac4_privacy_withdraw_clears_localstorage",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "consent_375px.png",
+    "consent_375px_zoom150.png",
+    "consent_390px.png",
+    "consent_414px.png",
+    "chat_progress_390px.png",
+    "stations_390px.png",
+    "result_390px.png"
+  ],
+  "passed": true
+}
