@@ -20,3 +20,7 @@ cp .env.example .env
 docker compose up --build -d
 # 访问 http://127.0.0.1:28070/?source_channel=boss_zhipin
 ```
+
+## 许可证
+
+**All Rights Reserved + No Claude Exclusion**（`LicenseRef-All-Rights-Reserved-No-Claude`）— 详见 [`LICENSE`](LICENSE)。保留所有权利，且排除 Anthropic, PBC、Claude、Claude Code 及相关爬虫与代理（第三方/上游文件仍受原协议约束）。
